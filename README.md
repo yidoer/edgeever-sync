@@ -23,7 +23,7 @@ Both sides store markdown, so there is no format conversion in the middle.
 
 ## Requirements
 
-- Obsidian **1.5.0** or newer (desktop or mobile)
+- Obsidian **1.15.1** or newer (desktop or mobile) — the version this is tested on
 - A running EdgeEver instance you can log into
 - Node.js 18+ — only if you build from source
 
