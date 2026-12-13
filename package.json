@@ -1,0 +1,22 @@
+{
+  "name": "edgeever-sync",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Two-way, incremental, conflict-safe sync between an Obsidian vault and a self-hosted EdgeEver instance",
+  "license": "MIT",
+  "keywords": ["obsidian", "obsidian-plugin", "edgeever", "sync", "self-hosted", "markdown"],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs --watch",
+    "install-plugin": "node scripts/install.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"tests/*.test.js\"",
+    "verify": "node scripts/install.mjs --list"
+  },
+  "devDependencies": {
+    "obsidian": "latest",
+    "typescript": "^5.6.0",
+    "esbuild": "^0.24.0"
+  }
+}

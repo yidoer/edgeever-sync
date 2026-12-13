@@ -1,0 +1,11 @@
+# Build output that Obsidian loads. Committed on release branches only.
+main.js
+# Local installed copy, for people who build straight into their vault.
+*.png
+
+node_modules/
+.DS_Store
+Thumbs.db
+
+# Sync state of *this* repo if someone opens it as a vault.
+.edgeever/

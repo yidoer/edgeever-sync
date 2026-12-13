@@ -1,0 +1,5 @@
+/* EdgeEver Sync — status bar and conflict notices. */
+
+.edgeever-sync-status {
+  font-variant-numeric: tabular-nums;
+}
