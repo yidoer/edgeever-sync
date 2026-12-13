@@ -1,11 +1,13 @@
 # Build output that Obsidian loads. Committed on release branches only.
-main.js
-# Local installed copy, for people who build straight into their vault.
-*.png
+# Anchored to the repo root so src/main.js (the entry source) is not ignored too.
+/main.js
 
 node_modules/
 .DS_Store
 Thumbs.db
 
-# Sync state of *this* repo if someone opens it as a vault.
+# Screenshots and local artefacts.
+*.png
+
+# Sync state if someone opens this repo as a vault.
 .edgeever/
