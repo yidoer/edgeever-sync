@@ -148,10 +148,33 @@ without a restart.
 
 ## Security
 
-- Credentials never touch disk; only the session token is stored.
-- Requests go through Obsidian's `requestUrl`, which bypasses browser CORS — that is why
-  a self-hosted instance on any domain works.
-- The plugin reads and writes only inside your vault.
+This plugin sends note content off your machine — that is its entire purpose — so here is
+exactly where it goes and what it stores.
+
+**Network destinations.** The plugin talks to **one** host: the instance URL you type into
+the settings page. There is no hard-coded server, no telemetry endpoint, no update check.
+Every request is built as `` `${instanceUrl}${path}` `` in `src/client.js`; nothing else in
+the bundle constructs a URL. It goes through Obsidian's `requestUrl`, which is why a
+self-hosted instance on any domain works despite browser CORS.
+
+**Credentials.** The password is used once to exchange for a session token and is never
+written to disk. Only the session token is persisted, in `data.json` alongside the instance
+URL and username. Logging out is done by clearing that file or the token field.
+
+**What is stored locally.** `.edgeever/state.json` holds a sync cursor and, per note, the
+last-consensus content hash plus the EdgeEver id. It contains hashes, not note text.
+Conflicting copies are written to `.edgeever/conflicts/`.
+
+**File access.** The plugin reads and writes only inside the vault it is installed in, via
+the Vault API. It does not open arbitrary paths, and the bundle contains no `fs`, `path`,
+`child_process`, `eval`, or `new Function`.
+
+**Request scope.** Requests are limited to the endpoints the sync needs:
+`/api/health`, `/api/v1/auth/*`, `/api/v1/notebooks`, `/api/v1/sync/*`,
+`/api/v1/memos/*`, `/api/v1/resources/*`.
+
+If you would rather verify than trust: `src/client.js` is under 300 lines and contains
+every network call the plugin makes.
 
 ## Development
 

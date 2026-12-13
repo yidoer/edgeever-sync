@@ -137,9 +137,27 @@ edgeever-notebook: nb_123
 
 ## 安全
 
-- 密码不落盘，只存会话令牌
-- 请求走 Obsidian 的 `requestUrl`，绕开浏览器 CORS —— 所以自建实例放在任何域名都能用
-- 插件只读写你自己的仓库
+这个插件**会把笔记内容发到你的机器之外** —— 这正是它的用途所在。所以这里写清楚：
+发到哪里、存了什么。
+
+**网络目标。** 插件只访问**一个**主机：你在设置里填的实例地址。没有硬编码服务器、
+没有遥测端点、没有更新检查。每个请求都在 `src/client.js` 里拼成
+`${instanceUrl}${path}`，bundle 里没有别的地方构造 URL。请求走 Obsidian 的
+`requestUrl`，所以自建实例放在任何域名都能用，不受浏览器 CORS 限制。
+
+**凭据。** 密码只用一次去换会话令牌，**不写入磁盘**。本地只保存会话令牌，和实例地址、
+用户名一起放在 `data.json`。要退出登录，清空该文件或那个令牌字段即可。
+
+**本地存了什么。** `.edgeever/state.json` 保存同步游标，以及每条笔记的上次一致内容哈希
+和 EdgeEver id —— **存的是哈希，不是笔记正文**。冲突副本写在 `.edgeever/conflicts/`。
+
+**文件访问。** 插件只通过 Vault API 读写它所在的那个仓库，不打开任意路径。bundle 里
+没有 `fs`、`path`、`child_process`、`eval` 或 `new Function`。
+
+**请求范围。** 只用同步需要的端点：`/api/health`、`/api/v1/auth/*`、
+`/api/v1/notebooks`、`/api/v1/sync/*`、`/api/v1/memos/*`、`/api/v1/resources/*`。
+
+不想只靠信任的话：`src/client.js` 只有 236 行，包含了插件的全部网络调用。
 
 ## 参与开发
 

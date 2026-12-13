@@ -3,7 +3,8 @@
   "name": "EdgeEver Sync",
   "version": "0.1.0",
   "minAppVersion": "1.5.0",
-  "description": "Sync this vault with an EdgeEver instance: two-way, incremental, conflict-safe.",
-  "author": "EdgeEver",
+  "description": "Two-way incremental sync between your vault and a self-hosted EdgeEver instance. Conflicts are preserved, never overwritten.",
+  "author": "yidoer",
+  "authorUrl": "https://github.com/yidoer",
   "isDesktopOnly": false
 }
